@@ -3,5 +3,9 @@
 //! the sibling `isl` crate.
 #![allow(non_camel_case_types, non_snake_case, non_upper_case_globals)]
 #![allow(rustdoc::broken_intra_doc_links, rustdoc::bare_urls)]
+// This crate is only bindgen output, so lints about how that code is written aren't actionable
+// here. Newer glibc headers declare a bitfield in `_IO_FILE`, and bindgen emits bitfield helpers
+// that trip clippy and rustc's `unnecessary_transmutes` lint.
+#![allow(clippy::all, unnecessary_transmutes)]
 
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
